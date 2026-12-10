@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">My workspace</p>
+        <h1>Task Board</h1>
+      </div>
+      <button class="add-task-button" id="openAddTask" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">+</span>
+        Add task
+      </button>
+    </header>
+
+    <section class="board" aria-label="Task board">
+      <section class="column" data-status="todo">
+        <header class="column-header">
+          <div class="column-title"><span class="status-dot todo-dot"></span><h2>To Do</h2></div>
+          <span class="task-count" data-count="todo">0</span>
+        </header>
+        <div class="task-list" data-list="todo"></div>
+      </section>
+      <section class="column" data-status="progress">
+        <header class="column-header">
+          <div class="column-title"><span class="status-dot progress-dot"></span><h2>In Progress</h2></div>
+          <span class="task-count" data-count="progress">0</span>
+        </header>
+        <div class="task-list" data-list="progress"></div>
+      </section>
+      <section class="column" data-status="done">
+        <header class="column-header">
+          <div class="column-title"><span class="status-dot done-dot"></span><h2>Done</h2></div>
+          <span class="task-count" data-count="done">0</span>
+        </header>
+        <div class="task-list" data-list="done"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="task-dialog" id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <header class="dialog-header">
+        <div><p class="eyebrow">New task</p><h2>Create task</h2></div>
+        <button class="icon-button" id="closeDialog" type="button" aria-label="Close">&times;</button>
+      </header>
+      <label>Task name
+        <input id="taskTitle" name="title" type="text" placeholder="What needs to be done?" required maxlength="80">
+      </label>
+      <div class="form-row">
+        <label>Priority
+          <select id="taskPriority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Due date
+          <input id="taskDueDate" name="dueDate" type="date">
+        </label>
+      </div>
+      <label>Column
+        <select id="taskStatus" name="status">
+          <option value="todo">To Do</option>
+          <option value="progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </label>
+      <button class="submit-button" type="submit">Create task</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
